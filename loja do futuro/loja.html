@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Vitrine Do Futuro | Loja Responsiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 30%, #0a0f1e, #03060c);
+      color: #eef5ff;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      padding-top: 70px;
+      padding-left: 12px;
+      padding-right: 12px;
+      padding-bottom: 20px;
+    }
+    
+    /* TOPO FIXO RESPONSIVO */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: rgba(8, 14, 26, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+      z-index: 1000;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .logo-img-container {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    
+    .logo-image {
+      height: 32px;
+      width: auto;
+    }
+    
+    .logo-text {
+      font-size: 1rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c0f5ff, #6c63ff, #00e0ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+    
+    .admin-area {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    
+    .admin-btn, .accessibility-btn {
+      background: rgba(0, 255, 255, 0.2);
+      border: 1px solid #0ff;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    
+    .admin-status {
+      font-size: 0.7rem;
+      background: #0a1222;
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+    
+    .menu-toggle {
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #0ff;
+      background: none;
+      border: none;
+    }
+    
+    .nav-links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      background: rgba(8, 14, 26, 0.98);
+      padding: 12px;
+      border-radius: 16px;
+      margin-top: 8px;
+      gap: 10px;
+      list-style: none;
+    }
+    
+    .nav-links.show {
+      display: flex;
+    }
+    
+    .nav-links li a {
+      color: #eef5ff;
+      text-decoration: none;
+      padding: 8px;
+      display: block;
+      font-size: 0.9rem;
+    }
+    
+    /* SLIDER RESPONSIVO */
+    .promo-slider {
+      margin-bottom: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+    }
+    
+    .slider-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    
+    .slide {
+      min-width: 100%;
+      position: relative;
+    }
+    
+    .slide img {
+      width: 100%;
+      height: auto;
+      min-height: 140px;
+      max-height: 180px;
+      object-fit: cover;
+    }
+    
+    .slide-content {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.7);
+      padding: 6px 12px;
+      border-radius: 20px;
+      border-left: 3px solid #0ff;
+    }
+    
+    .slide-content h3 {
+      font-size: 0.9rem;
+    }
+    
+    .slide-content p {
+      font-size: 0.7rem;
+    }
+    
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 255, 255, 0.5);
+      border: none;
+      color: white;
+      font-size: 1rem;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 20px;
+      z-index: 5;
+    }
+    
+    .slider-prev { left: 5px; }
+    .slider-next { right: 5px; }
+    
+    .slider-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    
+    .dot.active {
+      background: #0ff;
+      width: 16px;
+      border-radius: 8px;
+    }
+    
+    /* CONTAINER PRINCIPAL */
+    .container {
+      max-width: 100%;
+      width: 100%;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+    
+    .logo-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+      gap: 8px;
+    }
+    
+    h1 {
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #c0f5ff, #6c63ff, #00e0ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    
+    .tagline {
+      font-size: 0.7rem;
+      color: #8eacc9;
+      border-left: 2px solid #0ff;
+      padding-left: 8px;
+    }
+    
+    /* DASHBOARD - LAYOUT RESPONSIVO */
+    .dashboard {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    @media (min-width: 768px) {
+      .dashboard {
+        flex-direction: row;
+      }
+      .products-section { flex: 2.5; }
+      .cart-section { flex: 1.2; }
+      body { padding-left: 20px; padding-right: 20px; }
+    }
+    
+    /* GRADE DE PRODUTOS - RESPONSIVA */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    @media (min-width: 480px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+      }
+    }
+    
+    @media (min-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+    
+    .product-card {
+      background: rgba(8, 14, 26, 0.7);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 230, 250, 0.3);
+      overflow: hidden;
+      width: 100%;
+    }
+    
+    .product-img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+    }
+    
+    .product-info {
+      padding: 10px;
+    }
+    
+    .product-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .product-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #00ffd5;
+    }
+    
+    .category-badge {
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      background: rgba(0, 200, 255, 0.2);
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    
+    .rating-stars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 6px 0;
+      flex-wrap: wrap;
+    }
+    
+    .stars {
+      font-size: 0.7rem;
+    }
+    
+    .rating-count {
+      font-size: 0.6rem;
+    }
+    
+    .btn-review {
+      font-size: 0.6rem;
+      padding: 3px 8px;
+    }
+    
+    .product-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    
+    .btn-cart, .btn-delete {
+      flex: 1;
+      padding: 6px;
+      font-size: 0.7rem;
+      border-radius: 20px;
+    }
+    
+    /* FORMULÁRIO ADMIN */
+    .add-product-area {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(0, 10, 20, 0.8);
+      display: none;
+    }
+    
+    .add-product-area.admin-visible {
+      display: block;
+    }
+    
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 8px 12px;
+      background: #0f1b2f;
+      border: 1px solid #2e4b70;
+      border-radius: 20px;
+      color: white;
+      font-size: 0.8rem;
+    }
+    
+    .btn-add {
+      background: #00bba5;
+      border: none;
+      padding: 8px;
+      border-radius: 25px;
+      font-weight: bold;
+      color: #021018;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    
+    /* CARRINHO - RESPONSIVO */
+    .cart-panel {
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(15, 25, 45, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+    
+    .cart-items {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .cart-item {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    
+    .cart-item-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+    
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #0a1424;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+    
+    .qty-btn {
+      background: none;
+      border: none;
+      color: #0ff;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 24px;
+    }
+    
+    .remove-item {
+      background: #a02244;
+      border: none;
+      color: white;
+      border-radius: 15px;
+      padding: 3px 10px;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+    
+    .cart-total {
+      border-top: 2px dashed #00e0ff;
+      padding-top: 10px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+    
+    .checkout-btn, .clear-cart {
+      width: 100%;
+      padding: 10px;
+      border-radius: 25px;
+      margin-top: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    
+    .checkout-btn {
+      background: linear-gradient(105deg, #1effbc, #00c3ff);
+      border: none;
+      color: #020d1a;
+    }
+    
+    .clear-cart {
+      background: rgba(255, 70, 70, 0.3);
+      border: 1px solid #ff7777;
+      color: #ffc5c5;
+    }
+    
+    /* MODAIS RESPONSIVOS */
+    .payment-modal, .login-modal, .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+    
+    .payment-content, .login-content, .modal-content {
+      background: rgba(10, 20, 35, 0.98);
+      border-radius: 20px;
+      border: 1px solid cyan;
+      width: 100%;
+      max-width: 450px;
+      padding: 18px;
+    }
+    
+    .payment-methods {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 15px 0;
+    }
+    
+    .payment-method {
+      background: #0f1b2f;
+      border-radius: 25px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    
+    .payment-method.selected {
+      border-color: #0ff;
+      background: #1a2a46;
+      box-shadow: 0 0 8px cyan;
+    }
+    
+    .payment-fields input, .payment-fields select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 8px;
+      background: #0e182a;
+      border: 1px solid #2e5f7a;
+      border-radius: 12px;
+      color: white;
+    }
+    
+    .order-summary {
+      background: #071120;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 0.75rem;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    
+    .payment-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+    
+    .payment-buttons button {
+      padding: 8px 16px;
+      border-radius: 25px;
+      border: none;
+      font-weight: bold;
+    }
+    
+    .confirm-payment { background: #0ff; color: #021018; }
+    .cancel-payment { background: #3a4f6e; color: white; }
+    
+    .star-rating {
+      display: flex;
+      gap: 8px;
+      font-size: 1.5rem;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    
+    .review-text {
+      width: 100%;
+      padding: 8px;
+      background: #0e182a;
+      border-radius: 12px;
+      color: white;
+    }
+    
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.65rem;
+      padding: 10px;
+    }
+    
+    /* UTILITÁRIOS */
+    .empty-cart {
+      text-align: center;
+      padding: 20px;
+      color: #8caec9;
+    }
+    
+    button {
+      font-family: inherit;
+    }
+    
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="logo-img-container" id="homeLogoBtn">
+    <img class="logo-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='none' stroke='%2300ffff' stroke-width='3'/%3E%3Cpath d='M35 35 L65 35 L50 60 Z' fill='%2300ffff' opacity='0.9'/%3E%3C/svg%3E" alt="Logo">
+    <span class="logo-text">Vitrine</span>
+  </div>
+  <div class="admin-area">
+    <span class="admin-status" id="adminStatus">🔒 Visitante</span>
+    <button class="admin-btn" id="adminLoginBtn">Admin</button>
+  </div>
+  <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a data-category="all" class="active">Início</a></li>
+    <li><a data-category="tecnologia">Tecnologia</a></li>
+    <li><a data-category="wearables">Wearables</a></li>
+    <li><a data-category="smart-home">Smart Home</a></li>
+    <li><a data-category="acessorios">Acessórios</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="promo-slider">
+    <div class="slider-container">
+      <div class="slider-track" id="sliderTrack">
+        <div class="slide"><img src="https://picsum.photos/id/26/800/300" alt="Promoção"><div class="slide-content"><h3>🔥 Oferta</h3><p>40% OFF</p></div></div>
+        <div class="slide"><img src="https://picsum.photos/id/0/800/300" alt="Lançamento"><div class="slide-content"><h3>🚀 Lançamento</h3><p>AR Pro</p></div></div>
+        <div class="slide"><img src="https://picsum.photos/id/160/800/300" alt="Smart Home"><div class="slide-content"><h3>🏠 Smart Home</h3><p>10% OFF</p></div></div>
+      </div>
+      <button class="slider-btn slider-prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+      <button class="slider-btn slider-next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
+
+  <div class="logo-area">
+    <div><h1>Vitrine Do Futuro</h1><div class="tagline">Tecnologia + Inovação</div></div>
+    <div><i class="fas fa-star"></i> Avaliações</div>
+  </div>
+
+  <div class="dashboard">
+    <div class="products-section">
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="add-product-area" id="addProductArea">
+        <div class="form-row">
+          <div class="form-field"><input type="text" id="prodName" placeholder="Nome"></div>
+          <div class="form-field"><input type="number" id="prodPrice" placeholder="Preço" step="0.01"></div>
+          <div class="form-field"><select id="prodCategory"><option value="tecnologia">Tecnologia</option><option value="wearables">Wearables</option><option value="smart-home">Smart Home</option><option value="acessorios">Acessórios</option></select></div>
+          <div class="form-field"><input type="text" id="prodImage" placeholder="URL da imagem"></div>
+          <button class="btn-add" id="addProductBtn">Lançar</button>
+        </div>
+      </div>
+    </div>
+    <div class="cart-section">
+      <div class="cart-panel">
+        <h3><i class="fas fa-cart-shopping"></i> Carrinho</h3>
+        <div id="cartContainer" class="cart-items"></div>
+        <div id="cartSummary"></div>
+        <button id="checkoutBtn" class="checkout-btn">💳 FINALIZAR</button>
+        <button id="clearCartBtn" class="clear-cart">🗑️ Limpar</button>
+      </div>
+    </div>
+  </div>
+  <footer>✨ Vitrine Do Futuro • Site 100% responsivo • Compre pelo celular</footer>
+</div>
+
+<div id="paymentModal" class="payment-modal">
+  <div class="payment-content">
+    <h3><i class="fas fa-credit-card"></i> Pagamento</h3>
+    <div id="paymentOrderSummary" class="order-summary"></div>
+    <div class="payment-methods">
+      <div class="payment-method" data-method="card">💳 Cartão</div>
+      <div class="payment-method" data-method="boleto">📄 Boleto</div>
+      <div class="payment-method" data-method="pix">⚡ Pix</div>
+    </div>
+    <div id="paymentFields" class="payment-fields"></div>
+    <div class="payment-buttons">
+      <button id="cancelPaymentBtn" class="cancel-payment">Cancelar</button>
+      <button id="confirmPaymentBtn" class="confirm-payment">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div id="loginModal" class="login-modal"><div class="login-content"><h3>Acesso Admin</h3><input type="password" id="adminPassword" placeholder="Senha"><div class="modal-buttons"><button id="cancelLoginBtn">Cancelar</button><button id="confirmLoginBtn">Entrar</button></div></div></div>
+<div id="reviewModal" class="modal"><div class="modal-content"><h3 id="modalProductName">Avaliar</h3><div class="star-rating" id="starRatingWidget"><i class="far fa-star" data-value="1"></i><i class="far fa-star" data-value="2"></i><i class="far fa-star" data-value="3"></i><i class="far fa-star" data-value="4"></i><i class="far fa-star" data-value="5"></i></div><textarea id="reviewComment" rows="3" placeholder="Comentário..."></textarea><div class="modal-buttons"><button id="closeModalBtn">Cancelar</button><button id="saveReviewBtn">Enviar</button></div></div></div>
+
+<script>
+  let products = [], cart = [], isAdmin = false, currentCategory = "all";
+  let currentCartTotal = 0, currentCartItems = [];
+  
+  function generateId() { return Date.now() + '-' + Math.random().toString(36).substr(2, 6); }
+  
+  const defaultProducts = [
+    { id: generateId(), name: "Óculos AR", price: 1249.90, category: "tecnologia", imageUrl: "https://picsum.photos/id/0/300/200", reviews: [{ rating: 5, comment: "Incrível!" }] },
+    { id: generateId(), name: "Smartwatch", price: 679.00, category: "wearables", imageUrl: "https://picsum.photos/id/106/300/200", reviews: [{ rating: 4, comment: "Muito bom" }] },
+    { id: generateId(), name: "Drone Vantra", price: 2399.99, category: "tecnologia", imageUrl: "https://picsum.photos/id/96/300/200", reviews: [] },
+    { id: generateId(), name: "Luminária Orb", price: 399.50, category: "smart-home", imageUrl: "https://picsum.photos/id/160/300/200", reviews: [] }
+  ];
+  
+  function loadProducts() { const stored = localStorage.getItem("vitrine_produtos"); if (stored) { products = JSON.parse(stored); if (!products.length) products = JSON.parse(JSON.stringify(defaultProducts)); products.forEach(p => { if (!p.reviews) p.reviews = []; }); } else { products = JSON.parse(JSON.stringify(defaultProducts)); } renderProducts(); }
+  function saveProducts() { localStorage.setItem("vitrine_produtos", JSON.stringify(products)); }
+  function loadCart() { const stored = localStorage.getItem("vitrine_carrinho"); cart = stored ? JSON.parse(stored) : []; syncCart(); renderCart(); }
+  function saveCart() { localStorage.setItem("vitrine_carrinho", JSON.stringify(cart)); }
+  function syncCart() { cart = cart.filter(item => products.some(p => p.id === item.productId)); saveCart(); }
+  
+  function addProduct() { if (!isAdmin) { alert("Apenas admin"); return; } const name = document.getElementById("prodName").value; const price = parseFloat(document.getElementById("prodPrice").value); const category = document.getElementById("prodCategory").value; const imageUrl = document.getElementById("prodImage").value.trim() || "https://picsum.photos/id/29/300/200"; if (!name.trim() || isNaN(price) || price <= 0) { alert("Dados inválidos"); return; } products.push({ id: generateId(), name: name.trim(), price, category, imageUrl, reviews: [] }); saveProducts(); renderProducts(); document.getElementById("prodName").value = ""; document.getElementById("prodPrice").value = ""; document.getElementById("prodImage").value = ""; }
+  function deleteProduct(id) { if (!isAdmin) { alert("Apenas admin"); return; } if (confirm("Remover?")) { products = products.filter(p => p.id !== id); cart = cart.filter(c => c.productId !== id); saveProducts(); saveCart(); renderProducts(); renderCart(); } }
+  function addToCart(productId) { const product = products.find(p => p.id === productId); if (!product) return; const existing = cart.find(item => item.productId === productId); if (existing) existing.quantity += 1; else cart.push({ productId, quantity: 1 }); saveCart(); renderCart(); alert(`${product.name} adicionado!`); }
+  function updateQuantity(id, delta) { const idx = cart.findIndex(item => item.productId === id); if (idx === -1) return; const newQty = cart[idx].quantity + delta; if (newQty <= 0) cart.splice(idx, 1); else cart[idx].quantity = newQty; saveCart(); renderCart(); }
+  function removeCartItem(id) { cart = cart.filter(item => item.productId !== id); saveCart(); renderCart(); }
+  function clearCart() { if (cart.length && confirm("Esvaziar?")) { cart = []; saveCart(); renderCart(); } }
+  
+  function openPaymentModal() {
+    if (cart.length === 0) { alert("Carrinho vazio"); return; }
+    currentCartItems = []; currentCartTotal = 0;
+    for (let item of cart) { const prod = products.find(p => p.id === item.productId); if (prod) { const subtotal = prod.price * item.quantity; currentCartItems.push({ name: prod.name, quantity: item.quantity, price: prod.price, subtotal }); currentCartTotal += subtotal; } }
+    document.getElementById("paymentOrderSummary").innerHTML = `<div class="summary-item"><strong>Produto</strong><strong>Qtd</strong><strong>Subtotal</strong></div>${currentCartItems.map(i => `<div class="summary-item"><span>${i.name}</span><span>${i.quantity}</span><span>R$ ${i.subtotal.toFixed(2)}</span></div>`).join('')}<div class="summary-item"><strong>TOTAL</strong><strong></strong><strong>R$ ${currentCartTotal.toFixed(2)}</strong></div>`;
+    selectPaymentMethod('card');
+    document.getElementById("paymentModal").style.display = "flex";
+  }
+  
+  function selectPaymentMethod(method) {
+    document.querySelectorAll('.payment-method').forEach(el => { if (el.dataset.method === method) el.classList.add('selected'); else el.classList.remove('selected'); });
+    const container = document.getElementById("paymentFields");
+    if (method === 'card') { container.innerHTML = `<input type="text" id="cardNumber" placeholder="Número do cartão"><input type="text" id="cardName" placeholder="Nome"><div style="display:flex;gap:8px;"><input type="text" id="expiry" placeholder="MM/AA" style="width:50%;"><input type="text" id="cvv" placeholder="CVV" style="width:50%;"></div>`; }
+    else if (method === 'boleto') { container.innerHTML = `<div style="text-align:center;padding:10px;">📄 Código: 34191.79001 01043.510047<br>Vencimento: 5 dias</div>`; }
+    else if (method === 'pix') { container.innerHTML = `<div style="text-align:center;"><div style="background:white;width:100px;height:100px;margin:0 auto;display:flex;align-items:center;justify-content:center;border-radius:12px;">[QR]</div><p>Chave: futuro@vitrine.com</p></div>`; }
+  }
+  
+  function confirmPayment() { const method = document.querySelector('.payment-method.selected')?.dataset.method; if (!method) { alert("Selecione um método"); return; } alert(`✅ Pedido finalizado! Total: R$ ${currentCartTotal.toFixed(2)}\nMétodo: ${method}`); cart = []; saveCart(); renderCart(); closePaymentModal(); }
+  function closePaymentModal() { document.getElementById("paymentModal").style.display = "none"; }
+  
+  let currentReviewProduct = null, selectedRating = 0;
+  function openReviewModal(productId) { currentReviewProduct = products.find(p => p.id === productId); if (!currentReviewProduct) return; selectedRating = 0; updateStarUI(0); document.getElementById("reviewComment").value = ""; document.getElementById("modalProductName").innerText = `Avaliar: ${currentReviewProduct.name}`; document.getElementById("reviewModal").style.display = "flex"; }
+  function updateStarUI(rating) { document.querySelectorAll("#starRatingWidget i").forEach(star => { const val = parseInt(star.dataset.value); star.className = val <= rating ? "fas fa-star" : "far fa-star"; }); }
+  function saveReview() { if (selectedRating === 0) { alert("Selecione uma nota"); return; } currentReviewProduct.reviews.push({ rating: selectedRating, comment: document.getElementById("reviewComment").value.trim() || "Sem comentário.", date: new Date().toLocaleString() }); saveProducts(); renderProducts(); closeModal(); }
+  function closeModal() { document.getElementById("reviewModal").style.display = "none"; }
+  
+  function setAdminMode(admin) { isAdmin = admin; document.getElementById("adminStatus").innerHTML = admin ? "🔓 Admin" : "🔒 Visitante"; document.getElementById("addProductArea").classList.toggle("admin-visible", admin); renderProducts(); }
+  function showLoginModal() { document.getElementById("loginModal").style.display = "flex"; }
+  function attemptLogin() { if (document.getElementById("adminPassword").value === "admin123") { setAdminMode(true); document.getElementById("loginModal").style.display = "none"; document.getElementById("adminPassword").value = ""; } else alert("Senha incorreta"); }
+  
+  function renderProducts() {
+    const grid = document.getElementById("productsGrid");
+    if (!grid) return;
+    let filtered = currentCategory === "all" ? products : products.filter(p => p.category === currentCategory);
+    if (filtered.length === 0) { grid.innerHTML = `<div style="text-align:center;padding:20px;">Nenhum produto</div>`; return; }
+    grid.innerHTML = filtered.map(prod => {
+      const avgRating = prod.reviews.length ? (prod.reviews.reduce((s, r) => s + r.rating, 0) / prod.reviews.length).toFixed(1) : 0;
+      const stars = Array(5).fill().map((_, i) => `<i class="fas fa-star" style="color:${i < Math.floor(avgRating) ? '#ffb83b' : '#536e85'};font-size:0.7rem;"></i>`).join('');
+      const catName = { tecnologia: "Tech", wearables: "Wear", "smart-home": "Home", acessorios: "Acess" }[prod.category];
+      const deleteBtn = isAdmin ? `<button class="btn-delete delete-prod" data-id="${prod.id}" style="display:flex;">🗑️</button>` : '';
+      return `<div class="product-card"><img class="product-img" src="${prod.imageUrl}" onerror="this.src='https://picsum.photos/id/13/300/200'"><div class="product-info"><div class="category-badge">${catName}</div><div class="product-name">${prod.name}</div><div class="product-price">R$ ${prod.price.toFixed(2)}</div><div class="rating-stars"><div class="stars">${stars}</div><button class="btn-review review-trigger" data-id="${prod.id}">⭐</button></div><div class="product-actions"><button class="btn-cart add-to-cart" data-id="${prod.id}">🛒</button>${deleteBtn}</div></div></div>`;
+    }).join('');
+    document.querySelectorAll('.add-to-cart').forEach(btn => { btn.onclick = (e) => { e.stopPropagation(); addToCart(btn.dataset.id); }; });
+    document.querySelectorAll('.delete-prod').forEach(btn => { btn.onclick = () => deleteProduct(btn.dataset.id); });
+    document.querySelectorAll('.review-trigger').forEach(btn => { btn.onclick = () => openReviewModal(btn.dataset.id); });
+  }
+  
+  function renderCart() {
+    const container = document.getElementById("cartContainer");
+    const summary = document.getElementById("cartSummary");
+    if (!container) return;
+    if (cart.length === 0) { container.innerHTML = `<div class="empty-cart">🛒 Vazio</div>`; if (summary) summary.innerHTML = ''; return; }
+    let html = '', total = 0;
+    cart.forEach(item => { const prod = products.find(p => p.id === item.productId); if (!prod) return; const subtotal = prod.price * item.quantity; total += subtotal; html += `<div class="cart-item"><div class="cart-item-info"><span>${prod.name}</span><span>R$ ${prod.price.toFixed(2)}</span></div><div class="cart-item-controls"><div class="qty-control"><button class="qty-minus" data-id="${item.productId}">-</button><span>${item.quantity}</span><button class="qty-plus" data-id="${item.productId}">+</button></div><span>R$ ${subtotal.toFixed(2)}</span><button class="remove-item cart-remove" data-id="${item.productId}">✖</button></div></div>`; });
+    container.innerHTML = html;
+    if (summary) summary.innerHTML = `<div class="cart-total"><span>TOTAL</span><span>R$ ${total.toFixed(2)}</span></div>`;
+    document.querySelectorAll('.qty-plus').forEach(btn => { btn.onclick = () => updateQuantity(btn.dataset.id, 1); });
+    document.querySelectorAll('.qty-minus').forEach(btn => { btn.onclick = () => updateQuantity(btn.dataset.id, -1); });
+    document.querySelectorAll('.cart-remove').forEach(btn => { btn.onclick = () => removeCartItem(btn.dataset.id); });
+  }
+  
+  function applyCategoryFilter(category) { currentCategory = category; renderProducts(); document.querySelectorAll('.nav-links li a').forEach(link => { if (link.getAttribute('data-category') === category) link.classList.add('active'); else link.classList.remove('active'); }); }
+  
+  let currentSlide = 0, slideInterval;
+  function initSlider() {
+    const slides = document.querySelectorAll('.slide'); const track = document.getElementById('sliderTrack'); const dots = document.getElementById('sliderDots');
+    if (!slides.length || !track) return;
+    for (let i = 0; i < slides.length; i++) { const dot = document.createElement('div'); dot.classList.add('dot'); if (i === 0) dot.classList.add('active'); dot.onclick = () => goToSlide(i); dots.appendChild(dot); }
+    function updateSlider() { track.style.transform = `translateX(-${currentSlide * 100}%)`; document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide)); }
+    function nextSlide() { currentSlide = (currentSlide + 1) % slides.length; updateSlider(); resetInterval(); }
+    function prevSlide() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; updateSlider(); resetInterval(); }
+    function goToSlide(i) { currentSlide = i; updateSlider(); resetInterval(); }
+    function resetInterval() { if (slideInterval) clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 5000); }
+    document.getElementById('prevSlide').onclick = prevSlide; document.getElementById('nextSlide').onclick = nextSlide;
+    updateSlider(); resetInterval();
+  }
+  
+  document.getElementById("addProductBtn").onclick = addProduct;
+  document.getElementById("checkoutBtn").onclick = openPaymentModal;
+  document.getElementById("clearCartBtn").onclick = clearCart;
+  document.getElementById("adminLoginBtn").onclick = showLoginModal;
+  document.getElementById("cancelLoginBtn").onclick = () => document.getElementById("loginModal").style.display = "none";
+  document.getElementById("confirmLoginBtn").onclick = attemptLogin;
+  document.getElementById("closeModalBtn").onclick = closeModal;
+  document.getElementById("saveReviewBtn").onclick = saveReview;
+  document.getElementById("homeLogoBtn").onclick = () => applyCategoryFilter("all");
+  document.getElementById("menuToggle").onclick = () => document.getElementById("navLinks").classList.toggle("show");
+  document.getElementById("cancelPaymentBtn").onclick = closePaymentModal;
+  document.getElementById("confirmPaymentBtn").onclick = confirmPayment;
+  document.querySelectorAll('.payment-method').forEach(el => { el.onclick = () => selectPaymentMethod(el.dataset.method); });
+  document.querySelectorAll('.nav-links li a').forEach(link => { link.onclick = (e) => { e.preventDefault(); applyCategoryFilter(link.getAttribute('data-category')); document.getElementById("navLinks").classList.remove("show"); }; });
+  document.querySelectorAll("#starRatingWidget i").forEach(star => { star.onclick = () => { selectedRating = parseInt(star.dataset.value); updateStarUI(selectedRating); }; });
+  window.onclick = (e) => { if (e.target === document.getElementById("loginModal")) document.getElementById("loginModal").style.display = "none"; if (e.target === document.getElementById("reviewModal")) closeModal(); if (e.target === document.getElementById("paymentModal")) closePaymentModal(); };
+  
+  function init() { loadProducts(); loadCart(); setAdminMode(false); initSlider(); }
+  init();
+</script>
+</body>
+</html>
